@@ -1,0 +1,14 @@
+bootJar {
+    enabled false
+}
+
+jar {
+    enabled true
+}
+
+dependencies {
+    api 'org.springframework.kafka:spring-kafka'
+    api 'io.projectreactor.kafka:reactor-kafka:1.3.23'
+    api 'software.amazon.msk:aws-msk-iam-auth:2.1.1'
+    api 'org.springframework.boot:spring-boot-kafka'
+}

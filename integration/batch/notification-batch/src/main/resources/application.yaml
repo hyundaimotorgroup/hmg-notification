@@ -1,0 +1,67 @@
+caffeine:
+  ttl-seconds: 5
+  long-ttl-seconds: 3600
+  cache-size: 1000
+spring:
+  application:
+    name: notification-batch
+  batch:
+    job:
+      enabled: false  # Quartz triggers job
+    jdbc:
+      initialize-schema: never
+  quartz:
+    job-store-type: jdbc
+    jdbc:
+      initialize-schema: never
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+    properties:
+      hibernate.jdbc.time_zone: UTC
+
+# disable for all regions by default
+# enable regions by specific profiles
+notification:
+  batch:
+    quartz:
+      push-scheduled-message:
+        cron: "0 * * * * ?"
+        regions:
+          apns2: false
+          uw2: false
+          ec1: false
+      sms-scheduled-message:
+        cron: "0 * * * * ?"
+        regions:
+          apns2: false
+          uw2: false
+          ec1: false
+      email-scheduled-message:
+        cron: "0 * * * * ?"
+        regions:
+          apns2: false
+          uw2: false
+          ec1: false
+      template-cache:
+        cron: "0 */10 * * * ?"
+        regions:
+          apns2: false
+          uw2: false
+          ec1: false
+      api-key-cache:
+        cron: "0 */10 * * * ?"
+        regions:
+          apns2: false
+          uw2: false
+          ec1: false
+      billing:
+        cron: "0 0 0 * * ?"
+        regions:
+          apns2: false
+          uw2: false
+          ec1: false
+    billing:
+      region: KR
+      time-unit: DAILY

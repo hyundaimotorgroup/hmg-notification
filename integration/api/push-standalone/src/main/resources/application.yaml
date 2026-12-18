@@ -1,0 +1,10 @@
+hmg-notification:
+  component-type: push
+  aws:
+    sns:
+      enabled: true
+
+caffeine:
+  ttl-seconds: 5
+  long-ttl-seconds: 3600
+  cache-size: 1000

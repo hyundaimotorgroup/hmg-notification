@@ -1,0 +1,37 @@
+bootJar {
+    enabled true
+}
+
+jar {
+    enabled false
+}
+
+group 'com.hmg'
+version '0.0.1-SNAPSHOT'
+
+dependencies {
+    implementation project(':backends:send-collector-backend')
+    implementation project(':backends:admin-backend')
+    implementation project(':base:web:auth')
+    implementation project(':infra:datasource:kafka')
+    implementation project(':infra:datasource:redis-reactive')
+    implementation 'org.springframework.boot:spring-boot-starter-webflux'
+
+    implementation 'org.springdoc:springdoc-openapi-starter-webflux-ui:3.0.3'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+
+    implementation 'org.springframework.boot:spring-boot-starter-data-redis'
+    implementation 'org.apache.commons:commons-pool2:2.11.1'
+
+    implementation 'net.logstash.logback:logstash-logback-encoder:8.1'
+    runtimeOnly 'io.micrometer:micrometer-registry-prometheus'
+    runtimeOnly 'com.mysql:mysql-connector-j:26.7.0'
+    testRuntimeOnly 'com.mysql:mysql-connector-j:26.7.0'
+
+    implementation 'org.apache.poi:poi:5.4.1'
+    implementation 'org.apache.poi:poi-ooxml:5.4.1'
+
+    testImplementation 'org.testcontainers:kafka:1.20.1'
+    testImplementation 'com.redis:testcontainers-redis:2.2.2'
+    testImplementation "org.testcontainers:testcontainers-mysql:2.0.5"
+}

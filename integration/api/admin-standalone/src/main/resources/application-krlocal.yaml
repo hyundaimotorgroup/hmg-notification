@@ -1,0 +1,159 @@
+aws:
+  region: ap-northeast-2
+  config-secret-name: <secret>
+  use-system-default: true
+  ses:
+    dkim-private-key: <secret>
+    dkim-public-key: <secret>
+    dkim-selector: <secret>>
+nhncloud:
+  sms:
+    paths:
+      sms-get-sender-number: /sms/v3.0/appKeys/{appKey}/sendNos?sendNo={sendNo}
+    app-key: <secret>
+    secret-key: <secret>
+    domain: sms.api.nhncloudservice.com
+    scheme: https
+  ktb:
+    paths:
+      ktb-register-sender-profile: /alimtalk/v2.3/appkeys/{appKey}/senders
+      ktb-authenticate-sender-profile: /alimtalk/v2.3/appkeys/{appKey}/sender/token
+      ktb-get-sender-profile: /alimtalk/v2.3/appkeys/{appKey}/senders?plusFriendId={plusFriendId}
+    app-key: <secret>
+    secret-key: <secret>
+    domain: kakaotalk-bizmessage.api.nhncloudservice.com
+    scheme: https
+hmg-notification:
+  phase: DEV
+hmg-admin:
+  auth:
+    region: KR
+    web-host: local-notification-kr.example.com
+cipher:
+  algorithm: <secret>
+  mode: <secret>
+  padding: <secret>
+  encryption-key: <secret>
+  initialization-vector: <secret>
+caffeine:
+  ttl-seconds: 5
+  cache-size: 1000
+logging:
+  level:
+    root: debug
+
+
+server:
+  port: 8080
+  forward-headers-strategy: framework
+spring:
+  data:
+    redis:
+      cluster:
+        nodes: <secret>
+      ssl:
+        enabled: true
+      username: <secret>
+      password: <secret>
+      lettuce:
+        pool:
+          enabled: true
+          max-active: 10
+          max-idle: 10
+          min-idle: 5
+  datasource:
+    primary:
+      name: primary
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      url: <secret>
+      username: <secret>
+      password: <secret>
+      hikari:
+        max-lifetime: 59500
+        connection-timeout: 10000
+        maximum-pool-size: 20
+        auto-commit: true
+        read-only: false
+        leak-detection-threshold: 10000
+        idle-timeout: 59000
+        validation-timeout: 3000
+        keepalive-time: 10000
+        data-source-properties:
+          socketTimeout: 120000
+    replica:
+      name: replica
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      url: <secret>
+      username: <secret>
+      password: <secret>
+      hikari:
+        max-lifetime: 59500
+        connection-timeout: 10000
+        maximum-pool-size: 20
+        auto-commit: true
+        read-only: true
+        leak-detection-threshold: 10000
+        idle-timeout: 59000
+        validation-timeout: 3000
+        keepalive-time: 10000
+        data-source-properties:
+          socketTimeout: 120000
+    admin:
+      name: admin
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      url: <secret>
+      username: <secret>
+      password: <secret>
+      hikari:
+        max-lifetime: 59500
+        connection-timeout: 10000
+        maximum-pool-size: 20
+        auto-commit: true
+        read-only: false
+        leak-detection-threshold: 10000
+        idle-timeout: 59000
+        validation-timeout: 3000
+        keepalive-time: 10000
+        data-source-properties:
+          socketTimeout: 120000
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    defer-datasource-initialization: true
+    generate-ddl: false
+    open-in-view: false
+    database: mysql
+    properties:
+      hibernate:
+        format_sql: true
+  sql:
+    init:
+      schema-locations: classpath*:schema.sql
+      mode: embedded
+  application:
+    name: admin-standalone
+springdoc:
+  api-docs:
+    enabled: false
+    path: /hmg-notification/swagger-admin/v3/api-docs-admin
+  swagger-ui:
+    enabled: false
+    operations-sorter: alpha
+    disable-swagger-default-url: true
+    path: /swagger-admin/index.html
+    url: /hmg-notification/swagger-admin/v3/api-docs-admin
+management:
+  endpoints:
+    web:
+      cors:
+        allowed-origins:
+          - https://dev-notification-api-kr.example.com
+          - https://dev-notification-kr.example.com
+      exposure:
+        include: health
+  health:
+    db:
+      enabled: false
+    redis:
+      enabled: false

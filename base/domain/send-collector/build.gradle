@@ -1,0 +1,17 @@
+bootJar {
+    enabled false
+}
+
+jar {
+    enabled true
+}
+
+dependencies {
+    // Other Subprojects
+    api project(':base:common')
+    api project(':infra:datasource:kafka')
+    api project(':infra:datasource:redis-reactive')
+
+    implementation 'org.apache.poi:poi:5.4.1'
+    implementation 'org.apache.poi:poi-ooxml:5.4.1'
+}

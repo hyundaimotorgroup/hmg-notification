@@ -1,0 +1,33 @@
+bootJar {
+    enabled true
+}
+
+jar {
+    enabled false
+}
+
+group 'com.hmg'
+version '0.0.1-SNAPSHOT'
+
+dependencies {
+    implementation project(':backends:admin-backend')
+    implementation project(':base:web:auth')
+    implementation project(':base:domain:whatsapp')
+    implementation project(':base:domain:rcs')
+    implementation project(':infra:datasource:kafka')
+
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+//    implementation 'org.springframework.boot:spring-boot-starter-security'
+
+    runtimeOnly 'com.mysql:mysql-connector-j:26.7.0'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+    implementation 'net.logstash.logback:logstash-logback-encoder:8.1'
+    runtimeOnly 'io.micrometer:micrometer-registry-prometheus'
+    implementation 'com.github.ben-manes.caffeine:caffeine:3.1.8'
+
+    implementation 'org.apache.poi:poi:5.4.1'
+    implementation 'org.apache.poi:poi-ooxml:5.4.1'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
+

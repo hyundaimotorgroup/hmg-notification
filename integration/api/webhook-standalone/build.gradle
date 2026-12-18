@@ -1,0 +1,35 @@
+bootJar {
+    enabled true
+}
+
+jar {
+    enabled false
+}
+
+group 'com.hmg'
+version '0.0.1-SNAPSHOT'
+
+dependencies {
+    implementation platform("io.awspring.cloud:spring-cloud-aws-dependencies:4.0.2")
+    implementation 'io.awspring.cloud:spring-cloud-aws-starter-sqs'
+
+    implementation project(':backends:admin-backend')
+    implementation project(':backends:email-backend')
+    implementation project(':backends:sms-backend')
+    implementation project(':backends:kakaotalk-backend')
+    implementation project(':backends:pipeline-backend')
+    implementation project(':infra:datasource:kafka')
+    implementation project(':backends:notifier-backend')
+    implementation project(':base:domain:whatsapp')
+    implementation project(':base:domain:rcs')
+
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.0.3'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+
+    runtimeOnly 'com.mysql:mysql-connector-j:26.7.0'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+    implementation 'net.logstash.logback:logstash-logback-encoder:8.1'
+    runtimeOnly 'io.micrometer:micrometer-registry-prometheus'
+}
+

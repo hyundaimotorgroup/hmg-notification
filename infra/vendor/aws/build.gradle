@@ -1,0 +1,23 @@
+bootJar {
+    enabled false
+}
+
+jar {
+    enabled true
+}
+
+dependencies {
+    // AWS
+    api platform('software.amazon.awssdk:bom:2.31.29')
+    api 'software.amazon.awssdk:sts'
+    api 'software.amazon.awssdk:sns'
+    api 'software.amazon.awssdk:sesv2'
+    api 'software.amazon.awssdk:s3'
+    api 'software.amazon.awssdk:secretsmanager'
+    api 'software.amazon.awssdk:sso'
+    api 'software.amazon.awssdk:ssooidc'
+    api 'software.amazon.awssdk:pinpointsmsvoicev2'
+
+    // Other Subprojects
+    api project(path: ':base:common')
+}

@@ -1,0 +1,14 @@
+bootJar {
+    enabled false
+}
+
+jar {
+    enabled true
+}
+
+dependencies {
+    api "com.infobip:infobip-api-java-client:6.4.0"
+
+    implementation project(':base:common')
+    implementation project(':infra:vendor:aws')
+}

@@ -1,0 +1,15 @@
+bootJar {
+    enabled false
+}
+
+jar {
+    enabled true
+}
+
+dependencies {
+    api project(':base:common')
+    api project(':infra:vendor:nhn')
+    api project(':base:domain:admin')
+    api project(':base:domain:kakaotalk')
+    api project(':base:domain:notifier')
+}

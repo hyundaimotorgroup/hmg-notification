@@ -1,0 +1,19 @@
+bootJar {
+    enabled false
+}
+
+jar {
+    enabled true
+}
+
+dependencies {
+    api project(':base:common')
+    api project(':infra:datasource:rdbms')
+    api project(':infra:datasource:redis')
+
+    testImplementation 'com.mysql:mysql-connector-j'
+}
+
+test {
+    useJUnitPlatform()
+}

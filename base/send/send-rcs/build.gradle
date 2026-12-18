@@ -1,0 +1,22 @@
+bootJar {
+    enabled false
+}
+
+jar {
+    enabled true
+}
+
+
+dependencies {
+    api project(':base:common')
+    api project(':base:domain:rcs')
+    api project(':infra:datasource:kafka')
+    api project(':infra:vendor:infobip')
+    api 'com.infobip:infobip-api-java-client:6.4.0'
+
+    testImplementation 'com.mysql:mysql-connector-j'
+    testImplementation project(':base:common')
+    testImplementation project(':base:domain:rcs')
+    testImplementation project(':infra:datasource:kafka')
+    testImplementation project(':infra:vendor:infobip')
+}

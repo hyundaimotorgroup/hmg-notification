@@ -1,0 +1,8 @@
+<PublishResponse xmlns="https://sns.amazonaws.com/doc/2010-03-31/">
+  <PublishResult>
+    <MessageId>15809aa2-d6ad-47ab-b586-2542832a9565</MessageId>
+  </PublishResult>
+  <ResponseMetadata>
+    <RequestId>mock-request-id</RequestId>
+  </ResponseMetadata>
+</PublishResponse>

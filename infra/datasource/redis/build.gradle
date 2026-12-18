@@ -1,0 +1,27 @@
+bootJar {
+    enabled false
+}
+
+jar {
+    enabled true
+}
+
+dependencies {
+    // Other subproject
+    implementation project(":base:common")
+
+    api 'org.springframework.boot:spring-boot-starter-data-redis'
+    api 'org.apache.commons:commons-pool2:2.11.1'
+
+    annotationProcessor 'org.springframework.boot:spring-boot-configuration-processor'
+
+    // aop
+    implementation 'org.springframework.boot:spring-boot-starter-aspectj'
+
+    testImplementation platform('org.junit:junit-bom:5.9.1')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+}
+
+test {
+    useJUnitPlatform()
+}

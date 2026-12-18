@@ -1,0 +1,20 @@
+{
+  "header": {
+    "isSuccessful": true,
+    "resultCode": 0,
+    "resultMessage": ""
+  },
+  "message": {
+    "requestId": "mock-request-id",
+    "senderGroupingKey": "mock-sender-grouping-key",
+    "sendResults": [
+      {
+        "recipientSeq": 0,
+        "recipientNo": "01012345678",
+        "resultCode": 0,
+        "resultMessage": "success",
+        "recipientGroupingKey": ""
+      }
+    ]
+  }
+}

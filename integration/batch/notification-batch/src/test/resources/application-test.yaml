@@ -1,0 +1,65 @@
+logging:
+  level:
+    org.springframework.batch: DEBUG
+    root: info
+
+aws:
+  region: ap-northeast-2
+  use-system-default: false
+
+spring:
+  batch:
+    job:
+      enabled: false
+    jdbc:
+      initialize-schema: always
+  quartz:
+    auto-startup: false
+    jdbc:
+      initialize-schema: always
+  datasource:
+    batch:
+      name: batch
+      driver-class-name: org.h2.Driver
+      username: sa
+      password: sa
+      jdbc-url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1
+  jpa:
+    hibernate:
+      ddl-auto: create
+    show-sql: true
+    defer-datasource-initialization: false
+  kafka:
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+      properties:
+        max.block.ms: 10000
+
+caffeine:
+  ttl-seconds: 5
+  long-ttl-seconds: 3600
+  cache-size: 1000
+
+cipher:
+  algorithm: AES
+  mode: CBC
+  padding: PKCS5Padding
+  encryption-key: RANDOMIZEDTESTENCRYPTIONKEY12345
+  initialization-vector: RANDOMIZEDIV1234
+
+nhncloud:
+  sms:
+    scheme: https
+    domain: dummy.example.com
+    app-key: dummy-app-key
+    secret-key: dummy-secret-key
+    paths:
+      dummy: /dummy
+  ktb:
+    scheme: https
+    domain: dummy.example.com
+    app-key: dummy-app-key
+    secret-key: dummy-secret-key
+    paths:
+      dummy: /dummy

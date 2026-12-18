@@ -1,0 +1,25 @@
+spring:
+  opensearch:
+    scheme: https
+    port: 443
+    domain: <secret>
+    username: <secret>
+    password: <secret>
+  datasource:
+    primary:
+      driver-class-name: org.mariadb.jdbc.Driver
+      url: <secret>
+      username: <secret>
+    replica:
+      driver-class-name: org.mariadb.jdbc.Driver
+      url: <secret>
+      username: <secret>
+logging:
+  level:
+    sql: DEBUG
+cipher:
+  algorithm: <secret>
+  mode: <secret>
+  padding: <secret>
+  encryption-key: <secret>
+  initialization-vector: <secret>
