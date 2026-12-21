@@ -1,0 +1,8 @@
+spring:
+  datasource:
+    url: <secret>
+    password: <secret>
+    username: <secret>
+  jpa:
+    show-sql: true
+    database: MYSQL

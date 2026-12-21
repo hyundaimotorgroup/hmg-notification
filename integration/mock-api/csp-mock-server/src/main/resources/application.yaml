@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: csp-mock-server
+  main:
+    web-application-type: reactive
+server:
+  port: 10080
+mock-api:
+  delay-duration: 100ms

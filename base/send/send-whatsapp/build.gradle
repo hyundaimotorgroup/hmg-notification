@@ -1,0 +1,17 @@
+bootJar {
+    enabled false
+}
+
+jar {
+    enabled true
+}
+
+
+dependencies {
+    api project(':base:common')
+    api project(':base:domain:whatsapp')
+    api project(':infra:datasource:kafka')
+    api 'com.infobip:infobip-api-java-client:6.2.0'
+
+    testImplementation 'com.mysql:mysql-connector-j'
+}

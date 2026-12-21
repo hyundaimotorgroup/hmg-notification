@@ -1,0 +1,145 @@
+
+plugins {
+    id 'java'
+    id 'java-library'
+    id 'org.springframework.boot' version '4.1.0'
+    id "com.gorylenko.gradle-git-properties" version "2.5.3"
+}
+
+allprojects {
+    repositories {
+        mavenCentral()
+    }
+}
+
+bootJar {
+    enabled = false
+}
+
+group = 'com.hmg.notification'
+version = '0.1-SNAPSHOT'
+
+sourceSets {
+    main {
+        java {
+            srcDirs = []
+        }
+        resources {
+            srcDirs = []
+        }
+    }
+    test {
+        java {
+            srcDirs = []
+        }
+        resources {
+            srcDirs = []
+        }
+    }
+}
+
+ext {
+    set('kotlin.version', '2.4.20')
+    set('netty.version', '4.2.18.Final')
+    set('tomcat.version', '11.0.27')
+    set('httpcore5.version', '5.4.3')
+}
+
+subprojects {
+    if (!file('build.gradle').exists()) {
+        sourceSets {
+            main {
+                java {
+                    srcDirs = []
+                }
+                resources {
+                    srcDirs = []
+                }
+            }
+            test {
+                java {
+                    srcDirs = []
+                }
+                resources {
+                    srcDirs = []
+                }
+            }
+        }
+
+
+        bootJar {
+            enabled = false
+
+            duplicatesStrategy = DuplicatesStrategy.INCLUDE
+        }
+        jar {
+            enabled = false
+
+            duplicatesStrategy = DuplicatesStrategy.INCLUDE
+        }
+    } else {
+
+        apply plugin: 'java'
+        apply plugin: 'java-library'
+        apply plugin: 'org.springframework.boot'
+        apply plugin: 'io.spring.dependency-management'
+
+//        configurations {
+//            compileOnly {
+//                extendsFrom = annotationProcessor
+//            }
+//        }
+        bootJar {
+            enabled = false
+            reproducibleFileOrder = true
+
+            duplicatesStrategy = DuplicatesStrategy.INCLUDE
+        }
+
+        jar {
+            enabled = true
+            reproducibleFileOrder = true
+
+            duplicatesStrategy = DuplicatesStrategy.INCLUDE
+        }
+
+        dependencies {
+            // Spring Boot
+            implementation 'org.springframework.boot:spring-boot-starter-cache'
+            implementation 'org.springframework.boot:spring-boot-starter-validation'
+            implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+            implementation 'org.springframework.data:spring-data-commons'
+            implementation 'org.springframework.boot:spring-boot-transaction'
+            developmentOnly 'org.springframework.boot:spring-boot-devtools'
+            annotationProcessor 'org.springframework.boot:spring-boot-configuration-processor'
+
+            // Common
+            implementation 'org.apache.commons:commons-lang3:3.18.0'
+            implementation 'org.apache.commons:commons-collections4:4.4'
+            compileOnly 'org.projectlombok:lombok'
+            annotationProcessor 'org.projectlombok:lombok'
+            implementation 'com.fasterxml.jackson.core:jackson-annotations'
+            implementation 'com.fasterxml.jackson.core:jackson-databind'
+            implementation 'com.fasterxml.jackson.core:jackson-core'
+            implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310'
+
+            // Test
+            testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+            testImplementation 'org.springframework.boot:spring-boot-data-jpa-test'
+            testImplementation 'org.springframework.boot:spring-boot-jdbc-test'
+            testImplementation 'org.testcontainers:junit-jupiter:1.19.0'
+            testImplementation 'org.testcontainers:mysql:1.19.0'
+            testCompileOnly 'org.projectlombok:lombok'
+            testAnnotationProcessor 'org.projectlombok:lombok'
+
+        }
+
+        tasks.withType(JavaCompile).configureEach {
+            options.compilerArgs << "-Xlint:deprecation" << "-Xlint:unchecked"
+        }
+
+        test {
+            useJUnitPlatform()
+        }
+    }
+}

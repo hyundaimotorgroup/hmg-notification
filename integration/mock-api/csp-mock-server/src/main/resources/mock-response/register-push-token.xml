@@ -1,0 +1,8 @@
+<CreatePlatformEndpointResponse xmlns="https://sns.amazonaws.com/doc/2010-03-31/">
+  <CreatePlatformEndpointResult>
+    <EndpointArn>mock-endpoint-arn-47a428c4-d8e9-475a-9090-a1cd66d168fc</EndpointArn>
+  </CreatePlatformEndpointResult>
+  <ResponseMetadata>
+    <RequestId>mock-request-id</RequestId>
+  </ResponseMetadata>
+</CreatePlatformEndpointResponse>

@@ -1,0 +1,15 @@
+bootJar {
+    enabled false
+}
+
+jar {
+    enabled true
+}
+
+dependencies {
+    // Other Subprojects
+    api project(':infra:vendor:aws')
+    api project(':base:domain:admin')
+    api project(':base:domain:push')
+    api project(':base:domain:notifier')
+}

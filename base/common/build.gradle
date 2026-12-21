@@ -1,0 +1,21 @@
+bootJar {
+    enabled false
+}
+
+jar {
+    enabled true
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-aspectj'
+    implementation 'org.springframework.boot:spring-boot-restclient'
+    implementation 'org.springframework.boot:spring-boot-starter-tomcat'
+    implementation 'com.googlecode.libphonenumber:libphonenumber:9.0.4'
+    implementation 'org.apache.poi:poi-ooxml:5.5.0'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+
+    api 'org.json:json:20250107'
+    implementation 'com.github.ben-manes.caffeine:caffeine:3.1.8'
+
+    compileOnly 'com.infobip:infobip-api-java-client:6.2.0'
+}

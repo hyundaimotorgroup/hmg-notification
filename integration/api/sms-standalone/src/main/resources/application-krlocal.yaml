@@ -1,0 +1,167 @@
+aws:
+  region: ap-northeast-2
+  s3-bucket: <secret>
+  config-secret-name: <secret>
+  use-system-default: true
+nhncloud:
+  sms:
+    paths:
+      sms-send-message: /sms/v3.0/appKeys/{appKey}/sender/sms
+      mms-send-message: /sms/v3.0/appKeys/{appKey}/sender/mms
+      sms-send-advertisement-message: /sms/v3.0/appKeys/{appKey}/sender/ad-sms
+      mms-send-advertisement-message: /sms/v3.0/appKeys/{appKey}/sender/ad-mms
+      mms-upload-attachment: /sms/v3.0/appKeys/{appKey}/attachfile/binaryUpload
+      sms-get-opt-outed-numbers: /sms/v3.0/appKeys/{appKey}/blockservice/recipients?unsubscribeNo={unsubscribeNo}&recipientNo={recipientNo}&pageNum={pageNum}&pageSize={pageSize}
+      sms-add-opt-outed-number: /sms/v3.0/appKeys/{appKey}/blockservice/recipients
+      sms-remove-opt-outed-number: /sms/v3.0/appKeys/{appKey}/blockservice/recipients/removes?unsubscribeNo={unsubscribeNo}&updateUser={updateUser}&recipientNo={recipientNo}
+    app-key: <secret>
+    secret-key: <secret>
+    domain: sms.api.nhncloudservice.com
+    scheme: https
+  ktb:
+    secret-key: dummy
+hmg-admin:
+  auth:
+    region: KR
+    web-host: local-notification-kr.example.com
+cipher:
+  algorithm: <secret>
+  mode: <secret>
+  padding: <secret>
+  encryption-key: <secret>
+  initialization-vector: <secret>
+sms-content-limit:
+  charset: euc-kr
+  sms:
+    title: 0
+    body: 90
+  lms:
+    title: 40
+    body: 2000
+caffeine:
+  ttl-seconds: 5
+  cache-size: 1000
+
+logging:
+  level:
+    root: debug
+
+server:
+  port: 8083
+  forward-headers-strategy: framework
+spring:
+  datasource:
+    primary:
+      name: primary
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      url: <secret>
+      username: <secret>
+      password: <secret>
+      hikari:
+        max-lifetime: 59500
+        connection-timeout: 10000
+        maximum-pool-size: 20
+        auto-commit: true
+        read-only: false
+        leak-detection-threshold: 10000
+        idle-timeout: 59000
+        validation-timeout: 3000
+        keepalive-time: 10000
+        data-source-properties:
+          socketTimeout: 120000
+    replica:
+      name: replica
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      url: <secret>
+      username: <secret>
+      password: <secret>
+      hikari:
+        max-lifetime: 59500
+        connection-timeout: 10000
+        maximum-pool-size: 20
+        auto-commit: true
+        read-only: true
+        leak-detection-threshold: 10000
+        idle-timeout: 59000
+        validation-timeout: 3000
+        keepalive-time: 10000
+        data-source-properties:
+          socketTimeout: 120000
+    admin:
+      name: admin
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      url: <secret>
+      username: <secret>
+      password: <secret>
+      hikari:
+        max-lifetime: 59500
+        connection-timeout: 10000
+        maximum-pool-size: 20
+        auto-commit: true
+        read-only: false
+        leak-detection-threshold: 10000
+        idle-timeout: 59000
+        validation-timeout: 3000
+        keepalive-time: 10000
+        data-source-properties:
+          socketTimeout: 120000
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    defer-datasource-initialization: true
+    generate-ddl: false
+    open-in-view: false
+    database: mysql
+  sql:
+    init:
+      schema-locations: classpath*:schema.sql
+      mode: embedded
+  application:
+    name: sms-standalone
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      batch-size: 128KB
+      buffer-memory: 256MB
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+  data:
+    redis:
+      cluster:
+        nodes: <secret>
+      ssl:
+        enabled: true
+      username: <secret>
+      password: <secret>
+      lettuce:
+        pool:
+          enabled: true
+          max-active: 10
+          max-idle: 10
+          min-idle: 5
+springdoc:
+  api-docs:
+    enabled: false
+    path: /hmg-notification/swagger-sms/v3/api-docs-sms
+  swagger-ui:
+    enabled: false
+    operations-sorter: alpha
+    disable-swagger-default-url: true
+    path: /swagger-sms/index.html
+    config-url: /hmg-notification/swagger-sms/v3/api-docs-sms/swagger-config
+    url: /hmg-notification/swagger-sms/v3/api-docs-sms
+management:
+  endpoints:
+    web:
+      cors:
+        allowed-origins:
+          - https://dev-notification-api-kr.example.com
+          - https://dev-notification-kr.example.com
+      exposure:
+        include: health
+  health:
+    db:
+      enabled: false
+    redis:
+      enabled: false

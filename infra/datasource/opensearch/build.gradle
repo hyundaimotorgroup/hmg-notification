@@ -1,0 +1,19 @@
+bootJar {
+    enabled false
+}
+
+jar {
+    enabled true
+}
+
+dependencies {
+//    api("org.opensearch.client:spring-data-opensearch-starter:1.5.3") {
+//        exclude group: "org.opensearch.client", module: "opensearch-rest-high-level-client"
+//    }
+//    api("org.opensearch.client:spring-data-opensearch:1.5.3") {
+//        exclude group: "org.opensearch.client", module: "opensearch-rest-high-level-client"
+//    }
+    api "org.opensearch.client:opensearch-java:2.11.1"
+    api "org.opensearch.client:opensearch-rest-client:2.11.1"
+    implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310'
+}

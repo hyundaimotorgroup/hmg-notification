@@ -1,0 +1,190 @@
+aws:
+  region: ap-northeast-2
+  config-secret-name: <secret>
+  use-system-default: true
+nhncloud:
+  sms:
+    paths:
+      sms-send-message: /sms/v3.0/appKeys/{appKey}/sender/sms
+      mms-send-message: /sms/v3.0/appKeys/{appKey}/sender/mms
+    app-key: <secret>
+    secret-key: <secret>
+    domain: sms.api.nhncloudservice.com
+    scheme: https
+  ktb:
+    secret-key: dummy
+cipher:
+  algorithm: <secret>
+  mode: <secret>
+  padding: <secret>
+  encryption-key: <secret>
+  initialization-vector: <secret>
+sms-content-limit:
+  charset: euc-kr
+  sms:
+    title: 0
+    body: 90
+  lms:
+    title: 40
+    body: 2000
+notifier:
+  listener:
+    record-entry:
+      enabled: true
+      consumer-group: sms-notifier
+    record-entry-dlq-step1:
+      enabled: true
+      consumer-group: sms-notifier-dlq
+    record:
+      enabled: true
+      consumer-group: sms-notifier
+    record-dlq-step1:
+      enabled: true
+      consumer-group: sms-notifier-dlq
+    record-dlq-step2:
+      enabled: true
+      consumer-group: sms-notifier-dlq
+    management:
+      enabled: true
+      consumer-group-prefix: sms-notifier-management
+    pipeline-request:
+      enabled: true
+      consumer-group: sms-send-pipeline
+    record-entry-resend:
+      enabled: true
+      consumer-group: sms-notifier
+    record-entry-resend-dlq-step1:
+      enabled: true
+      consumer-group: sms-notifier-dlq
+    record-resend:
+      enabled: true
+      consumer-group: sms-notifier
+    record-resend-dlq-step1:
+      enabled: true
+      consumer-group: sms-notifier-dlq
+    record-resend-dlq-step2:
+      enabled: true
+      consumer-group: sms-notifier-dlq
+    record-resend-dlq-step3:
+      enabled: true
+      consumer-group: sms-notifier-dlq
+    record-entry-schedule:
+      enabled: true
+      consumer-group: sms-notifier
+    record-entry-schedule-dlq-step1:
+      enabled: true
+      consumer-group: sms-notifier-dlq
+    record-schedule:
+      enabled: true
+      consumer-group: sms-notifier
+    record-schedule-dlq-step1:
+      enabled: true
+      consumer-group: sms-notifier-dlq
+  parallelism:
+    fork-join:
+      pool-size: 1
+    listener-concurrency:
+      record: 1
+caffeine:
+  ttl-seconds: 30
+  cache-size: 1000
+
+logging:
+  level:
+    root: info
+    com.hmg.notification: debug
+server:
+  port: 8088
+
+spring:
+  datasource:
+    primary:
+      name: primary
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      url: <secret>
+      username: <secret>
+      password: <secret>
+      hikari:
+        max-lifetime: 60000
+        read-only: false
+        data-source-properties:
+          rewriteBatchedStatements: true
+    replica:
+      name: replica
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      url: <secret>
+      username: <secret>
+      password: <secret>
+      hikari:
+        max-lifetime: 60000
+        read-only: true
+        data-source-properties:
+          rewriteBatchedStatements: true
+    admin:
+      name: admin
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      url: <secret>
+      username: <secret>
+      password: <secret>
+      hikari:
+        max-lifetime: 60000
+        read-only: true
+        data-source-properties:
+          rewriteBatchedStatements: true
+  jpa:
+    properties:
+      hibernate:
+        jdbc.batch_size: 10
+        order_inserts: true
+        order_updates: true
+        generate_statistics: false
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    defer-datasource-initialization: true
+    database: mysql
+    generate-ddl: false
+  kafka:
+    bootstrap-servers: localhost:9092
+    listener:
+      type: batch
+      ack-mode: batch
+      idle-between-polls: 5s  # (temporary) delayed send
+    consumer:
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      auto-offset-reset: earliest
+      properties:
+        spring.json.trusted.packages: "com.hmg.notification.*"
+        spring.json.value.type.method: "com.hmg.notification.integration.consumer.sms.listener.SmsNotifierListenerConfig.determineGenericType"
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+    producer:
+      batch-size: 128KB
+      buffer-memory: 256MB
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+  data:
+    redis:
+      cluster:
+        nodes: <secret>
+      username: <secret>
+      password: <secret>
+      ssl:
+        enabled: true
+      lettuce:
+        pool:
+          enabled: true
+          max-active: 10
+          max-idle: 10
+          min-idle: 5
+  application:
+    name: sms-notifier
+  main:
+    web-application-type: servlet
+  cache:
+    type: simple
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

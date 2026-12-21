@@ -1,0 +1,23 @@
+{
+  "header": {
+    "isSuccessful": true,
+    "resultCode": 0,
+    "resultMessage": "SUCCESS"
+  },
+  "body": {
+    "data": {
+      "requestId": "20180810100630ReZQ6KZzAH0",
+      "statusCode": "2",
+      "senderGroupingKey": "SenderGroupingKey",
+      "sendResultList": [
+        {
+          "recipientNo": "01000000000",
+          "resultCode": 0,
+          "resultMessage": "SUCCESS",
+          "recipientSeq": 1,
+          "recipientGroupingKey": "RecipientGroupingKey"
+        }
+      ]
+    }
+  }
+}

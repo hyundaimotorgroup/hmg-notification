@@ -1,0 +1,13 @@
+hmg-notification:
+  component-type: send
+
+spring:
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 11MB
+
+caffeine:
+  ttl-seconds: 5
+  long-ttl-seconds: 3600
+  cache-size: 1000

@@ -1,0 +1,152 @@
+notifier:
+  listener:
+    recipient-group:
+      enabled: true
+      consumer-group: send-collector-standalone
+  parallelism:
+    listener-concurrency:
+      record: 1
+nhncloud:
+  sms:
+    secret-key: dummy
+  ktb:
+    secret-key: dummy
+hmg-admin:
+  auth:
+    region: KR
+    web-host: local-notification-kr.example.com
+cipher:
+  algorithm: <secret>
+  mode: <secret>
+  padding: <secret>
+  encryption-key: <secret>
+  initialization-vector: <secret>
+aws:
+  region: ap-northeast-2
+  s3-bucket: <secret>
+  config-secret-name: <secret>
+  use-system-default: true
+
+logging:
+  level:
+    com.hmg.notification: debug
+    root: info
+server:
+  port: 8086
+  forward-headers-strategy: framework
+spring:
+  application:
+    name: send-collector-standalone
+  main:
+    web-application-type: servlet
+  datasource:
+    primary:
+      name: primary
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      url: <secret>
+      username: <secret>
+      password: <secret>
+      hikari:
+        max-lifetime: 59500
+        connection-timeout: 10000
+        maximum-pool-size: 1
+        minimum-idle: 0
+        read-only: false
+        idle-timeout: 59000
+        initialization-fail-timeout: -1
+    replica:
+      name: replica
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      url: <secret>
+      username: <secret>
+      password: <secret>
+      hikari:
+        max-lifetime: 59500
+        connection-timeout: 10000
+        maximum-pool-size: 1
+        minimum-idle: 0
+        read-only: true
+        idle-timeout: 59000
+        initialization-fail-timeout: -1
+    admin:
+      name: admin
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      url: <secret>
+      username: <secret>
+      password: <secret>
+      hikari:
+        max-lifetime: 59500
+        connection-timeout: 10000
+        maximum-pool-size: 5
+        auto-commit: true
+        read-only: false
+        leak-detection-threshold: 10000
+        validation-timeout: 3000
+        keepalive-time: 10000
+        data-source-properties:
+          socketTimeout: 120000
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    defer-datasource-initialization: true
+    generate-ddl: false
+    open-in-view: false
+    database: mysql
+  sql:
+    init:
+      schema-locations: classpath*:schema.sql
+      mode: never
+  kafka:
+    bootstrap-servers: localhost:9092
+    listener:
+      type: single
+      ack-mode: manual
+      idle-between-polls: 10s
+    consumer:
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      auto-offset-reset: earliest
+      properties:
+        spring.json.trusted.packages: "com.hmg.notification.*"
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+    producer:
+      batch-size: 128KB
+      buffer-memory: 256MB
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+  data:
+    redis:
+      cluster:
+        nodes: <secret>
+      ssl:
+        enabled: true
+      username: <secret>
+      password: <secret>
+      lettuce:
+        pool:
+          enabled: true
+          max-active: 10
+          max-idle: 10
+          min-idle: 5
+springdoc:
+  api-docs:
+    enabled: false
+    path: /hmg-notification/swagger-send/v3/api-docs-send
+  swagger-ui:
+    enabled: false
+    operations-sorter: alpha
+    disable-swagger-default-url: true
+    path: /swagger-send/index.html
+    config-url: /hmg-notification/swagger-send/v3/api-docs-send/swagger-config
+    url: /hmg-notification/swagger-send/v3/api-docs-send
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  health:
+    db:
+      enabled: false
+    redis:
+      enabled: false

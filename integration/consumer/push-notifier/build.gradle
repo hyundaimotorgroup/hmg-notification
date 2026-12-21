@@ -1,0 +1,30 @@
+bootJar {
+    enabled true
+}
+
+jar {
+    enabled false
+}
+
+group 'com.hmg'
+version '0.0.1-SNAPSHOT'
+
+dependencies {
+    implementation project(':backends:admin-backend')
+    implementation project(':backends:push-backend')
+    implementation project(':backends:notifier-backend')
+    implementation project(':base:send:send-whatsapp')
+    implementation project(':base:domain:whatsapp')
+    implementation project(':base:send:send-rcs')
+    implementation project(':base:domain:rcs')
+    implementation project(':infra:datasource:kafka')
+    implementation project(":infra:datasource:redis")
+
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+
+    runtimeOnly 'com.mysql:mysql-connector-j:26.7.0'
+
+    implementation 'net.logstash.logback:logstash-logback-encoder:8.1'
+    implementation 'com.github.ben-manes.caffeine:caffeine:3.1.8'
+    runtimeOnly 'io.micrometer:micrometer-registry-prometheus'
+}

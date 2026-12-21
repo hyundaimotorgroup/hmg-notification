@@ -1,0 +1,20 @@
+hmg-notification:
+  component-type: admin
+hmg-admin:
+  security:
+    admin-product-id: <secret>
+  aws:
+    secrets-manager:
+      enabled: true
+    sns:
+      enabled: true
+    ses:
+      enabled: true
+    pinpoint:
+      enabled: true
+    s3:
+      enabled: true
+caffeine:
+  ttl-seconds: 5
+  long-ttl-seconds: 3600
+  cache-size: 1000

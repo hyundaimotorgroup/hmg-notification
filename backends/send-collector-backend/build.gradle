@@ -1,0 +1,14 @@
+bootJar {
+    enabled false
+}
+
+jar {
+    enabled true
+}
+
+dependencies {
+    // Other Subprojects
+    api project(':base:common')
+    api project(':base:domain:send-collector')
+    api project(':infra:vendor:aws')
+}

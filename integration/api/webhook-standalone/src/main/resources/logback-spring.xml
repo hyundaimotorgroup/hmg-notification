@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration scan="true" scanPeriod="60 seconds">
+  <springProperty name="LOG_LEVEL" scope="context" source="logging.level.root" defaultValue="INFO"/>
+  <springProperty name="APP_NAME" scope="context" source="spring.application.name"/>
+  <springProperty name="REGION" scope="context" source="aws.region"/>
+  <property name="ACCESS_LOG_FILE_NAME_PREFIX" value="access"/>
+  <property name="LOG_FILE_NAME_PREFIX" value="${APP_NAME}"/>
+  <!-- log file name -->
+  <property name="LOG_PATTERN"
+    value="[%d{yyyy-MM-dd HH:mm:ss, Asia/Seoul}:%-4relative] [%thread] %-5level [%C.%M:%L] - %msg%n"/>
+  <property name="LOG_PATH" value="/data/logs"/>
+
+  <!-- Console Appender -->
+  <springProfile name="!krlocal">
+    <!-- File Appender -->
+    <appender class="ch.qos.logback.core.rolling.RollingFileAppender" name="FILE">
+      <layout class="net.logstash.logback.layout.LogstashLayout">
+        <customFields>{"component": "webhook-standalone", "region": "${REGION}"}</customFields>
+        <lineSeparator>UNIX</lineSeparator>
+        <timeZone>UTC</timeZone>
+        <includeCallerData>true</includeCallerData>
+      </layout>
+      <!-- Rolling 정책 -->
+      <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+        <!-- .gz,.zip 등을 넣으면 자동 일자별 로그파일 압축 -->
+        <fileNamePattern>${LOG_PATH}/${LOG_FILE_NAME_PREFIX}.%d{yyyy-MM-dd}_%i.log
+        </fileNamePattern>
+        <maxHistory>30</maxHistory>
+        <!-- 일자별 로그파일 최대 보관주기(~일), 해당 설정일 이상된 파일은 자동으로 제거-->
+        <timeBasedFileNamingAndTriggeringPolicy
+          class="ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP">
+          <!-- 파일당 최고 용량 kb, mb, gb -->
+          <maxFileSize>10MB</maxFileSize>
+        </timeBasedFileNamingAndTriggeringPolicy>
+      </rollingPolicy>
+    </appender>
+
+    <root level="${LOG_LEVEL}">
+      <appender-ref ref="FILE"/>
+    </root>
+  </springProfile>
+
+  <!-- File Appender -->
+  <springProfile name="!krlocal">
+    <appender class="ch.qos.logback.core.rolling.RollingFileAppender" name="FILE-ACCESS">
+      <encoder class="net.logstash.logback.encoder.LogstashEncoder">
+        <customFields>{"level": "ACCESS", "component": "webhook-standalone"}</customFields>
+        <fieldNames>
+          <requestHeaders>request_headers</requestHeaders>
+          <responseHeaders>response_headers</responseHeaders>
+        </fieldNames>
+        <timeZone>UTC</timeZone>
+      </encoder>
+      <!-- Rolling 정책 -->
+      <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+        <!-- .gz,.zip 등을 넣으면 자동 일자별 로그파일 압축 -->
+        <fileNamePattern>${LOG_PATH}/${ACCESS_LOG_FILE_NAME_PREFIX}.%d{yyyy-MM-dd, Asia/Seoul}_%i.log
+        </fileNamePattern>
+        <maxHistory>30</maxHistory>
+        <!-- 일자별 로그파일 최대 보관주기(~일), 해당 설정일 이상된 파일은 자동으로 제거-->
+        <timeBasedFileNamingAndTriggeringPolicy
+          class="ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP">
+          <!-- 파일당 최고 용량 kb, mb, gb -->
+          <maxFileSize>10MB</maxFileSize>
+        </timeBasedFileNamingAndTriggeringPolicy>
+      </rollingPolicy>
+    </appender>
+
+    <logger name="ACCESS_LOG" level="${LOG_LEVEL}" additivity="false">
+      <appender-ref ref="FILE-ACCESS"/>
+    </logger>
+  </springProfile>
+
+  <springProfile name="krlocal">
+    <appender class="ch.qos.logback.core.ConsoleAppender" name="CONSOLE">
+      <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+        <pattern>${LOG_PATTERN}</pattern>
+      </encoder>
+    </appender>
+
+    <!-- log file path -->
+    <root level="${LOG_LEVEL}">
+      <appender-ref ref="CONSOLE"/>
+    </root>
+  </springProfile>
+</configuration>
